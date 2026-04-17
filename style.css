@@ -1,0 +1,526 @@
+/* ================================================================
+   TODO ITEM CARD — styles.css  (Stage 1)
+   Theme  : Dark slate · electric teal accent
+   Fonts  : Syne (headings) · Instrument Sans (body/UI)
+   ================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap');
+
+/* ── Reset ──────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Tokens ─────────────────────────────────────────────────── */
+:root {
+  --page-bg       : #0f1117;
+  --card-bg       : #181c27;
+  --card-border   : rgba(255,255,255,.08);
+  --card-border-h : rgba(255,255,255,.14);
+  --input-bg      : rgba(255,255,255,.05);
+  --input-border  : rgba(255,255,255,.12);
+  --input-focus   : rgba(40,217,176,.5);
+
+  --ink-1  : #edf0f7;
+  --ink-2  : #9198ac;
+  --ink-3  : #6e7690;
+
+  --teal   : #28d9b0;
+  --teal-d : rgba(40,217,176,.12);
+  --teal-b : rgba(40,217,176,.35);
+
+  --red    : #f06060;
+  --red-d  : rgba(240,96,96,.10);
+  --red-b  : rgba(240,96,96,.30);
+
+  --amber  : #f0a840;
+  --amber-d: rgba(240,168,64,.12);
+  --amber-b: rgba(240,168,64,.30);
+
+  --blue   : #60a8f0;
+  --blue-d : rgba(96,168,240,.10);
+  --blue-b : rgba(96,168,240,.28);
+
+  --green  : #50c878;
+  --green-d: rgba(80,200,120,.10);
+  --green-b: rgba(80,200,120,.28);
+
+  --r-sm  : 6px;
+  --r-md  : 10px;
+  --r-lg  : 16px;
+  --r-xl  : 999px;
+  --ease  : 0.18s ease;
+}
+
+/* ── Base ───────────────────────────────────────────────────── */
+html, body { min-height: 100vh; }
+
+body {
+  font-family : 'Instrument Sans', system-ui, sans-serif;
+  background  : var(--page-bg);
+  color       : var(--ink-1);
+  font-size   : 15px;
+  line-height : 1.55;
+  background-image:
+    linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ── Screen-reader only ─────────────────────────────────────── */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* ── Page ───────────────────────────────────────────────────── */
+.page {
+  min-height      : 100vh;
+  display         : flex;
+  align-items     : center;
+  justify-content : center;
+  padding         : 2rem 1rem;
+}
+
+/* ── Card ───────────────────────────────────────────────────── */
+.card {
+  position      : relative;
+  background    : var(--card-bg);
+  border        : 1px solid var(--card-border);
+  border-radius : var(--r-lg);
+  padding       : 1.75rem 1.75rem 1.75rem 2.25rem; /* left room for indicator */
+  width         : 100%;
+  max-width     : 500px;
+  box-shadow    :
+    0 0 0 1px rgba(255,255,255,.04) inset,
+    0 2px 8px  rgba(0,0,0,.35),
+    0 12px 40px rgba(0,0,0,.30);
+  animation     : cardIn .28s cubic-bezier(.22,.68,0,1.2) both;
+  transition    : border-color var(--ease), box-shadow var(--ease);
+}
+
+.card:hover {
+  border-color : var(--card-border-h);
+  box-shadow   :
+    0 0 0 1px rgba(255,255,255,.06) inset,
+    0 4px 16px rgba(0,0,0,.4),
+    0 20px 60px rgba(0,0,0,.35);
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Priority indicator (Stage 1) ───────────────────────────── */
+/* Left border accent that changes colour with priority */
+.priority-indicator {
+  position      : absolute;
+  left          : 0;
+  top           : var(--r-lg);
+  bottom        : var(--r-lg);
+  width         : 4px;
+  border-radius : 0 var(--r-sm) var(--r-sm) 0;
+  background    : var(--red);
+  transition    : background var(--ease);
+}
+
+.card.priority-medium .priority-indicator { background: var(--amber); }
+.card.priority-low    .priority-indicator { background: var(--blue);  }
+.card.priority-high   .priority-indicator { background: var(--red);   }
+
+/* ── Card top row ───────────────────────────────────────────── */
+.card-top {
+  display       : flex;
+  align-items   : flex-start;
+  gap           : 14px;
+  margin-bottom : 1rem;
+}
+
+.cb-label {
+  display        : flex;
+  flex-direction : column;
+  align-items    : center;
+  gap            : 5px;
+  flex-shrink    : 0;
+  padding-top    : 3px;
+  cursor         : pointer;
+  user-select    : none;
+}
+
+.cb-label input[type="checkbox"] {
+  width        : 19px;
+  height       : 19px;
+  accent-color : var(--teal);
+  cursor       : pointer;
+}
+
+.cb-label input[type="checkbox"]:focus-visible {
+  outline        : 2px solid var(--teal);
+  outline-offset : 3px;
+  border-radius  : 3px;
+}
+
+.cb-text {
+  font-size      : 9.5px;
+  font-weight    : 600;
+  text-transform : uppercase;
+  letter-spacing : .07em;
+  color          : var(--ink-3);
+  white-space    : nowrap;
+}
+
+.card-title-block { flex: 1; min-width: 0; }
+
+.card-title {
+  font-family   : 'Syne', sans-serif;
+  font-size     : 18px;
+  font-weight   : 700;
+  color         : var(--ink-1);
+  line-height   : 1.3;
+  margin-bottom : 7px;
+  transition    : color var(--ease), text-decoration var(--ease);
+}
+
+/* ── Collapsible description (Stage 1) ──────────────────────── */
+.collapsible {
+  overflow   : hidden;
+  transition : max-height .3s ease, opacity .3s ease;
+}
+
+/* Collapsed: clip to ~3 lines */
+.collapsible.is-collapsed {
+  max-height : 4.5em;    /* ~3 lines at 1.5 line-height */
+  -webkit-mask-image : linear-gradient(to bottom, black 40%, transparent 100%);
+  mask-image         : linear-gradient(to bottom, black 40%, transparent 100%);
+}
+
+.collapsible.is-expanded {
+  max-height : 600px;
+  -webkit-mask-image : none;
+  mask-image         : none;
+}
+
+.card-description {
+  font-size   : 13.5px;
+  color       : var(--ink-2);
+  line-height : 1.65;
+  transition  : color var(--ease);
+}
+
+/* Expand/collapse toggle button */
+.expand-toggle {
+  display     : inline-flex;
+  align-items : center;
+  gap         : 4px;
+  margin-top  : 5px;
+  background  : transparent;
+  border      : none;
+  cursor      : pointer;
+  font-family : 'Instrument Sans', sans-serif;
+  font-size   : 12px;
+  font-weight : 600;
+  color       : var(--teal);
+  padding     : 2px 0;
+  transition  : opacity var(--ease);
+}
+
+.expand-toggle:hover   { opacity: .75; }
+.expand-toggle:focus-visible {
+  outline        : 2px solid var(--teal);
+  outline-offset : 3px;
+  border-radius  : var(--r-sm);
+}
+
+.expand-chevron {
+  transition : transform .25s ease;
+}
+
+.expand-toggle[aria-expanded="true"] .expand-chevron {
+  transform: rotate(180deg);
+}
+
+/* ── Badges row ─────────────────────────────────────────────── */
+.card-badges {
+  display       : flex;
+  flex-wrap     : wrap;
+  align-items   : center;
+  gap           : 7px;
+  margin-bottom : 1rem;
+}
+
+.badge {
+  font-size      : 11px;
+  font-weight    : 600;
+  letter-spacing : .05em;
+  text-transform : uppercase;
+  padding        : 4px 10px;
+  border-radius  : var(--r-sm);
+  border         : 1px solid transparent;
+}
+
+/* Priority badge colours */
+.badge-priority.p-high   { background: var(--red-d);   color: var(--red);   border-color: var(--red-b);   }
+.badge-priority.p-medium { background: var(--amber-d); color: var(--amber); border-color: var(--amber-b); }
+.badge-priority.p-low    { background: var(--blue-d);  color: var(--blue);  border-color: var(--blue-b);  }
+
+/* Status badge */
+.badge-status                   { background: var(--blue-d);  color: var(--blue);  border-color: var(--blue-b);  transition: background var(--ease), color var(--ease), border-color var(--ease); }
+.badge-status.s-pending         { background: var(--amber-d); color: var(--amber); border-color: var(--amber-b); }
+.badge-status.s-in-progress     { background: var(--blue-d);  color: var(--blue);  border-color: var(--blue-b);  }
+.badge-status.s-done            { background: var(--green-d); color: var(--green); border-color: var(--green-b); }
+
+/* Status control dropdown (Stage 1) */
+.status-control {
+  font-family    : 'Instrument Sans', sans-serif;
+  font-size      : 11px;
+  font-weight    : 600;
+  letter-spacing : .03em;
+  padding        : 4px 24px 4px 10px;
+  border-radius  : var(--r-sm);
+  border         : 1px solid var(--input-border);
+  background     : var(--input-bg);
+  color          : var(--ink-2);
+  cursor         : pointer;
+  appearance     : none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%236e7690' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat  : no-repeat;
+  background-position: right 8px center;
+  transition     : border-color var(--ease), color var(--ease);
+}
+
+.status-control:hover          { border-color: var(--teal-b); color: var(--ink-1); }
+.status-control:focus-visible  { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: var(--r-sm); }
+
+/* ── Overdue indicator (Stage 1) ────────────────────────────── */
+/* Ensure hidden attribute always wins */
+[hidden] { display: none !important; }
+
+.overdue-indicator {
+  display       : flex;
+  align-items   : center;
+  gap           : 6px;
+  font-size     : 12px;
+  font-weight   : 600;
+  color         : var(--red);
+  background    : var(--red-d);
+  border        : 1px solid var(--red-b);
+  border-radius : var(--r-sm);
+  padding       : 5px 10px;
+  margin-bottom : .9rem;
+  animation     : pulse 2s ease infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity: 1; }
+  50%      { opacity: .6; }
+}
+
+/* ── Meta rows ──────────────────────────────────────────────── */
+.card-meta {
+  display               : grid;
+  grid-template-columns : 1fr 1fr;
+  gap                   : 10px;
+  margin-bottom         : 1.1rem;
+  padding               : .9rem;
+  background            : rgba(255,255,255,.03);
+  border                : 1px solid rgba(255,255,255,.05);
+  border-radius         : var(--r-md);
+}
+
+.meta-row    { display: flex; align-items: center; gap: 6px; }
+.meta-icon   { flex-shrink: 0; color: var(--ink-3); }
+.meta-label  { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); flex-shrink: 0; }
+.meta-value  { font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
+
+.meta-countdown           { color: var(--ink-1); font-weight: 600; }
+.meta-countdown.overdue   { color: var(--red);   }
+.meta-countdown.due-soon  { color: var(--amber); }
+.meta-countdown.on-track  { color: var(--teal);  }
+.meta-countdown.completed { color: var(--green); }
+
+/* ── Tags ───────────────────────────────────────────────────── */
+.card-tags {
+  list-style    : none;
+  display       : flex;
+  flex-wrap     : wrap;
+  gap           : 6px;
+  margin-bottom : 1.4rem;
+}
+
+.tag {
+  font-size     : 12px;
+  font-weight   : 500;
+  padding       : 3px 10px;
+  border-radius : var(--r-xl);
+  background    : rgba(255,255,255,.04);
+  border        : 1px solid rgba(255,255,255,.08);
+  color         : var(--ink-2);
+  transition    : border-color var(--ease), color var(--ease);
+}
+
+.tag:hover { border-color: rgba(255,255,255,.16); color: var(--ink-1); }
+
+/* ── Footer buttons ─────────────────────────────────────────── */
+.card-footer {
+  display         : flex;
+  justify-content : flex-end;
+  gap             : 8px;
+  border-top      : 1px solid rgba(255,255,255,.06);
+  padding-top     : 1.2rem;
+}
+
+.btn {
+  display       : inline-flex;
+  align-items   : center;
+  gap           : 6px;
+  padding       : 8px 16px;
+  border-radius : var(--r-md);
+  border        : 1px solid rgba(255,255,255,.10);
+  background    : rgba(255,255,255,.04);
+  font-family   : 'Instrument Sans', sans-serif;
+  font-size     : 13px;
+  font-weight   : 500;
+  color         : var(--ink-2);
+  cursor        : pointer;
+  transition    : background var(--ease), border-color var(--ease), color var(--ease), transform .1s;
+}
+
+.btn:hover         { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); color: var(--ink-1); }
+.btn:active        { transform: scale(.97); }
+.btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+.btn-delete        { border-color: var(--red-b); color: var(--red); background: var(--red-d); }
+.btn-delete:hover  { background: rgba(240,96,96,.18); border-color: rgba(240,96,96,.5); color: #ff8080; }
+
+.btn-save          { border-color: var(--teal-b); color: var(--teal); background: var(--teal-d); }
+.btn-save:hover    { background: rgba(40,217,176,.2); border-color: rgba(40,217,176,.55); color: #60ffe0; }
+
+.btn-cancel        { color: var(--ink-3); }
+
+/* ── Completed (done) state ─────────────────────────────────── */
+.card.is-done .card-title {
+  text-decoration : line-through;
+  color           : var(--ink-3);
+}
+
+.card.is-done .card-description { color: var(--ink-3); }
+
+/* ── Overdue card state ──────────────────────────────────────── */
+.card.is-overdue {
+  border-color: rgba(240,96,96,.25);
+}
+
+/* ── High priority card accent ──────────────────────────────── */
+.card.priority-high {
+  border-color: rgba(240,96,96,.2);
+}
+
+/* ── Edit mode form (Stage 1) ───────────────────────────────── */
+.edit-mode { animation: fadeIn .18s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.edit-form { display: flex; flex-direction: column; gap: 1rem; }
+
+.form-group {
+  display        : flex;
+  flex-direction : column;
+  gap            : 5px;
+}
+
+.form-label {
+  font-size      : 11px;
+  font-weight    : 600;
+  text-transform : uppercase;
+  letter-spacing : .06em;
+  color          : var(--ink-3);
+}
+
+.form-input {
+  font-family  : 'Instrument Sans', sans-serif;
+  font-size    : 14px;
+  color        : var(--ink-1);
+  background   : var(--input-bg);
+  border       : 1px solid var(--input-border);
+  border-radius: var(--r-md);
+  padding      : 9px 12px;
+  width        : 100%;
+  transition   : border-color var(--ease), box-shadow var(--ease);
+  outline      : none;
+}
+
+.form-input::placeholder { color: var(--ink-3); }
+
+.form-input:hover { border-color: rgba(255,255,255,.2); }
+
+.form-input:focus {
+  border-color : var(--teal);
+  box-shadow   : 0 0 0 3px var(--input-focus);
+}
+
+.form-textarea {
+  resize     : vertical;
+  min-height : 90px;
+  line-height: 1.6;
+}
+
+.form-select {
+  appearance         : none;
+  -webkit-appearance : none;
+  cursor             : pointer;
+  background-image   : url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%236e7690' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat  : no-repeat;
+  background-position: right 12px center;
+  padding-right      : 32px;
+}
+
+/* Side-by-side priority + due date on desktop */
+.form-row {
+  display               : grid;
+  grid-template-columns : 1fr 1fr;
+  gap                   : 12px;
+}
+
+.form-actions {
+  display         : flex;
+  justify-content : flex-end;
+  gap             : 8px;
+  border-top      : 1px solid rgba(255,255,255,.06);
+  padding-top     : 1rem;
+  margin-top      : .25rem;
+}
+
+/* datetime-local input colour fix for dark theme */
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  filter: invert(.5);
+  cursor: pointer;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (min-width: 769px) {
+  .card { max-width: 500px; }
+}
+
+@media (max-width: 768px) {
+  .card { max-width: 100%; }
+  .card-meta { grid-template-columns: 1fr; gap: 8px; }
+}
+
+@media (max-width: 520px) {
+  .page  { padding: 1rem .75rem; align-items: flex-start; }
+  .card  { border-radius: var(--r-md); padding: 1.25rem 1.25rem 1.25rem 1.75rem; }
+  .card-title { font-size: 16px; }
+  .form-row { grid-template-columns: 1fr; }
+  .form-actions { flex-direction: column-reverse; }
+  .form-actions .btn { width: 100%; justify-content: center; }
+}
+
+@media (max-width: 360px) {
+  .card { padding: 1rem 1rem 1rem 1.5rem; }
+  .card-footer { flex-wrap: wrap; }
+  .btn { flex: 1; justify-content: center; }
+}

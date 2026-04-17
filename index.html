@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo Card — Stage 1</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="page" role="main">
+
+    <article
+      data-testid="test-todo-card"
+      class="card"
+      id="todo-card"
+      aria-label="Todo task card"
+    >
+
+      <!-- Priority indicator: coloured left border, changes with priority -->
+      <div
+        class="priority-indicator"
+        data-testid="test-todo-priority-indicator"
+        id="priority-indicator"
+        aria-hidden="true"
+      ></div>
+
+      <!-- ══════════════════════════════════════════════
+           VIEW MODE
+      ══════════════════════════════════════════════════ -->
+      <div class="view-mode" id="view-mode">
+
+        <!-- ── Row 1: checkbox + title + description ── -->
+        <div class="card-top">
+
+          <!--
+            Checkbox is first in natural tab order.
+            tabindex is not set — it defaults to 0 (in flow).
+          -->
+          <label class="cb-label" for="complete-toggle">
+            <input
+              type="checkbox"
+              id="complete-toggle"
+              data-testid="test-todo-complete-toggle"
+              aria-label="Mark task as complete"
+            />
+            <span class="cb-text">Complete</span>
+          </label>
+
+          <div class="card-title-block">
+
+            <h2 class="card-title" data-testid="test-todo-title" id="todo-title">
+              Redesign onboarding flow for mobile users
+            </h2>
+
+            <!--
+              Collapsible section wraps description.
+              id must match aria-controls on expand toggle.
+            -->
+            <div
+              class="collapsible"
+              data-testid="test-todo-collapsible-section"
+              id="collapsible-section"
+            >
+              <p class="card-description" data-testid="test-todo-description" id="todo-description">
+                Update the mobile onboarding screens to improve conversion rate and
+                reduce drop-off. Reduce friction in steps 2 and 3 by shortening form
+                fields and removing unnecessary copy. Add clear progress indicators
+                throughout the flow so users always know where they are and how many
+                steps remain. Run an A/B test on the revised version against the
+                current baseline and measure completion rate.
+              </p>
+            </div>
+
+            <!--
+              Expand/collapse toggle sits directly under the description — 
+              visually connected. Uses tabindex="3" to place it 3rd in tab order
+              (after checkbox=1 and status-control=2).
+            -->
+            <button
+              class="expand-toggle"
+              data-testid="test-todo-expand-toggle"
+              id="expand-toggle"
+              type="button"
+              tabindex="3"
+              aria-expanded="false"
+              aria-controls="collapsible-section"
+            >
+              <span class="expand-label">Show more</span>
+              <svg class="expand-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true" width="12" height="12">
+                <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+          </div>
+        </div><!-- /card-top -->
+
+        <!-- ── Row 2: priority + status badge + status control ── -->
+        <!--
+          Status control uses tabindex="2" to be second in tab order,
+          right after the checkbox (tabindex=1 / natural first).
+        -->
+        <div class="card-badges" role="group" aria-label="Task priority and status">
+
+          <span
+            class="badge badge-priority"
+            data-testid="test-todo-priority"
+            id="todo-priority"
+            aria-label="Priority: High"
+          >High</span>
+
+          <span
+            class="badge badge-status"
+            data-testid="test-todo-status"
+            id="todo-status"
+            aria-label="Status: In Progress"
+          >In Progress</span>
+
+          <label class="sr-only" for="status-control">Change task status</label>
+          <select
+            class="status-control"
+            data-testid="test-todo-status-control"
+            id="status-control"
+            tabindex="2"
+            aria-label="Change task status"
+          >
+            <option value="Pending">Pending</option>
+            <option value="In Progress" selected>In Progress</option>
+            <option value="Done">Done</option>
+          </select>
+
+        </div>
+
+        <!-- ── Overdue indicator (hidden until past due date) ── -->
+        <div
+          class="overdue-indicator"
+          data-testid="test-todo-overdue-indicator"
+          id="overdue-indicator"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" width="13" height="13">
+            <path d="M8 3v5M8 11v1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+          Overdue
+        </div>
+
+        <!-- ── Meta: due date + time remaining ── -->
+        <div class="card-meta">
+
+          <div class="meta-row">
+            <svg class="meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" width="14" height="14">
+              <rect x="1.5" y="2.5" width="13" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M5 1.5v2M11 1.5v2M1.5 6.5h13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span class="meta-label">Due</span>
+            <time
+              data-testid="test-todo-due-date"
+              id="todo-due-date"
+              datetime="2026-04-30T18:00:00Z"
+              class="meta-value"
+            >Due Apr 30, 2026</time>
+          </div>
+
+          <div class="meta-row">
+            <svg class="meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" width="14" height="14">
+              <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8 4.5V8l2.5 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span class="meta-label">Left</span>
+            <time
+              data-testid="test-todo-time-remaining"
+              id="time-remaining"
+              datetime="2026-04-30T18:00:00Z"
+              class="meta-value meta-countdown"
+              aria-live="polite"
+              aria-atomic="true"
+            ></time>
+          </div>
+
+        </div>
+
+        <!-- ── Tags ── -->
+        <ul
+          class="card-tags"
+          data-testid="test-todo-tags"
+          role="list"
+          aria-label="Task tags"
+        >
+          <li data-testid="test-todo-tag-work"   role="listitem" class="tag">Work</li>
+          <li data-testid="test-todo-tag-urgent" role="listitem" class="tag">Urgent</li>
+          <li role="listitem" class="tag">Design</li>
+        </ul>
+
+        <!-- ── Footer: Edit + Delete ── -->
+        <!-- tabindex="4" and "5" continue the sequence -->
+        <div class="card-footer">
+
+          <button
+            class="btn btn-edit"
+            data-testid="test-todo-edit-button"
+            id="edit-btn"
+            tabindex="4"
+            aria-label="Edit task"
+            type="button"
+          >
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" width="14" height="14">
+              <path d="M11.5 2.5l2 2L5 13H3v-2L11.5 2.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+            Edit
+          </button>
+
+          <button
+            class="btn btn-delete"
+            data-testid="test-todo-delete-button"
+            id="delete-btn"
+            tabindex="5"
+            aria-label="Delete task"
+            type="button"
+          >
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" width="14" height="14">
+              <path d="M2 4h12M6 4V2h4v2M5 4l.5 9h5L11 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Delete
+          </button>
+
+        </div>
+
+      </div><!-- /view-mode -->
+
+
+      <!-- ══════════════════════════════════════════════
+           EDIT MODE — hidden by default
+      ══════════════════════════════════════════════════ -->
+      <div
+        class="edit-mode"
+        id="edit-mode"
+        hidden
+        aria-label="Edit task form"
+      >
+
+        <form
+          data-testid="test-todo-edit-form"
+          id="edit-form"
+          class="edit-form"
+          novalidate
+          aria-label="Edit task"
+        >
+
+          <div class="form-group">
+            <label class="form-label" for="edit-title">Title</label>
+            <input
+              type="text"
+              class="form-input"
+              data-testid="test-todo-edit-title-input"
+              id="edit-title"
+              name="title"
+              placeholder="Task title"
+              required
+              aria-required="true"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="edit-description">Description</label>
+            <textarea
+              class="form-input form-textarea"
+              data-testid="test-todo-edit-description-input"
+              id="edit-description"
+              name="description"
+              placeholder="Task description"
+              rows="4"
+            ></textarea>
+          </div>
+
+          <div class="form-row">
+
+            <div class="form-group">
+              <label class="form-label" for="edit-priority">Priority</label>
+              <select
+                class="form-input form-select"
+                data-testid="test-todo-edit-priority-select"
+                id="edit-priority"
+                name="priority"
+                aria-label="Select priority"
+              >
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High" selected>High</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="edit-due-date">Due Date</label>
+              <input
+                type="datetime-local"
+                class="form-input"
+                data-testid="test-todo-edit-due-date-input"
+                id="edit-due-date"
+                name="dueDate"
+                aria-label="Due date"
+              />
+            </div>
+
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="button"
+              class="btn btn-cancel"
+              data-testid="test-todo-cancel-button"
+              id="cancel-btn"
+              aria-label="Cancel editing"
+            >Cancel</button>
+
+            <button
+              type="submit"
+              class="btn btn-save"
+              data-testid="test-todo-save-button"
+              id="save-btn"
+              aria-label="Save changes"
+            >
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" width="14" height="14">
+                <path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Save
+            </button>
+          </div>
+
+        </form>
+
+      </div><!-- /edit-mode -->
+
+    </article>
+
+  </main>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
